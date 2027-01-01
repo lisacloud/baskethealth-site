@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Basket Health works — Scan, understand, swap</title>
+<meta name="description" content="Basket Health is the food companion for diabetes. Scan any packaged food for an instant, diabetes-personalized read — and a better swap." />
+
+<meta property="og:title" content="How Basket Health works" />
+<meta property="og:description" content="Scan any food. Get a diabetes-smart read. Find a better swap." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:      #386840;
+  --green-deep: #2a5232;
+  --green-soft: #5a9a6f;
+  --leaf:       #F2FCE2;
+  --leaf-line:  #dcedc8;
+  --paper:      #fbfaf7;
+  --card:       #ffffff;
+  --ink:        #25291f;
+  --ink-soft:   #6b7263;
+  --ink-faint:  #9aa191;
+  --hairline:   #e6e4dc;
+  --amber:      #a87b2d;
+  --amber-soft: #f7efdd;
+  --amber-line: #f0e2c4;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Instrument Sans", -apple-system, "Helvetica Neue", sans-serif;
+  --maxw: 1440px;               /* content cap (Function Health --main = 90rem) */
+  --site-margin: clamp(1.25rem, 0.28rem + 4.14vw, 4rem);  /* outer margin */
+  --wrap-pad:    clamp(2.5rem, 1.97rem + 2.26vw, 4rem);   /* inner padding */
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
+
+.wrap{ width:calc(100% - var(--site-margin)*2); max-width:var(--maxw); margin:0 auto; padding:0 var(--wrap-pad); }
+
+/* ---------- Header ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(251,250,247,.85);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--hairline);
+}
+.nav{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+.brand{
+  display:flex; align-items:center; gap:11px;
+  font-family:var(--serif); font-weight:600; font-size:23px; letter-spacing:-.01em;
+  color:var(--green-deep);
+}
+.brand .mark{
+  width:34px; height:34px; border-radius:9px;
+  background:var(--green); color:#fff;
+  display:grid; place-items:center;
+  font-family:var(--serif); font-weight:600; font-size:20px;
+  box-shadow:0 2px 8px rgba(56,104,64,.28);
+}
+.menu{ display:flex; align-items:center; gap:34px; }
+.menu a{ font-size:15px; font-weight:500; color:var(--ink-soft); transition:color .18s; }
+.menu a:hover{ color:var(--green-deep); }
+.menu a.active{ color:var(--green-deep); font-weight:600; }
+.cta{
+  background:var(--green); color:#fff !important;
+  padding:10px 20px; border-radius:999px;
+  font-weight:600; font-size:14px;
+  box-shadow:0 3px 10px rgba(56,104,64,.25);
+  transition:transform .15s, box-shadow .15s;
+}
+.cta:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(56,104,64,.32); }
+.hamburger{ display:none; background:none; border:0; font-size:26px; color:var(--green-deep); cursor:pointer; }
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:88px 0 60px;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, var(--leaf) 0%, transparent 60%),
+    var(--paper);
+  text-align:center;
+}
+.eyebrow{
+  display:inline-block;
+  font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--green-soft);
+  background:var(--leaf); border:1px solid var(--leaf-line);
+  padding:6px 14px; border-radius:999px;
+  margin-bottom:26px;
+}
+h1{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(38px, 6vw, 60px); line-height:1.05; letter-spacing:-.02em;
+  max-width:16ch; margin:0 auto;
+}
+h1 .hl{ color:var(--green); }
+.hero p.lede{
+  margin:22px auto 0; font-size:clamp(17px,2.2vw,20px);
+  color:var(--ink-soft); max-width:56ch;
+}
+.store{
+  display:inline-flex; align-items:center; gap:10px;
+  margin-top:30px;
+  background:var(--green); color:#fff !important; font-weight:600; font-size:15px;
+  padding:13px 26px; border-radius:999px;
+  box-shadow:0 4px 14px rgba(56,104,64,.28);
+  transition:transform .15s;
+}
+.store:hover{ transform:translateY(-1px); }
+.store .apple{ font-size:18px; line-height:1; }
+.livenote{ margin-top:14px; font-size:14px; color:var(--green-soft); font-weight:600; }
+.livenote .dot{ color:#3fae5e; }
+
+/* ---------- Steps ---------- */
+.section{ padding:70px 0; }
+.section-head{ text-align:center; max-width:660px; margin:0 auto 54px; }
+.section-head h2{
+  font-family:var(--serif); font-weight:600; font-size:clamp(28px,4vw,40px);
+  letter-spacing:-.02em; line-height:1.12;
+}
+.section-head p{ margin-top:14px; color:var(--ink-soft); font-size:17px; }
+
+.step{
+  display:grid; grid-template-columns:auto 1fr; gap:28px;
+  align-items:start;
+  max-width:760px; margin:0 auto;
+  padding:34px 0;
+  border-bottom:1px dashed var(--leaf-line);
+}
+.step:last-child{ border-bottom:0; }
+.step-num{
+  width:64px; height:64px; border-radius:16px;
+  background:var(--green); color:#fff;
+  display:grid; place-items:center;
+  font-size:30px;
+  box-shadow:0 4px 14px rgba(56,104,64,.28);
+}
+.step .kicker{
+  font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--green-soft); margin-bottom:5px;
+}
+.step h3{
+  font-family:var(--serif); font-weight:600; font-size:24px; color:var(--green-deep);
+  margin-bottom:8px; line-height:1.2;
+}
+.step p{ color:var(--ink-soft); font-size:16px; }
+.step .hint{
+  margin-top:12px; display:inline-block;
+  background:var(--amber-soft); border:1px solid var(--amber-line);
+  color:var(--amber); font-size:14px; font-weight:500;
+  padding:8px 14px; border-radius:10px;
+}
+
+/* ---------- Difference cards ---------- */
+.diff{ background:var(--leaf); border-top:1px solid var(--leaf-line); border-bottom:1px solid var(--leaf-line); }
+.diff .wrap{ padding-top:66px; padding-bottom:66px; }
+.diff-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:900px; margin:44px auto 0; }
+.diff-card{
+  background:#fff; border:1px solid var(--leaf-line);
+  border-radius:18px; padding:30px 26px;
+  box-shadow:0 1px 2px rgba(37,41,31,.04);
+}
+.diff-ico{
+  width:52px; height:52px; border-radius:14px;
+  background:var(--leaf); border:1px solid var(--leaf-line);
+  display:grid; place-items:center; font-size:26px; margin-bottom:18px;
+}
+.diff-card h4{ font-family:var(--serif); font-weight:600; font-size:19px; color:var(--green-deep); margin-bottom:8px; }
+.diff-card p{ color:var(--ink-soft); font-size:15px; }
+
+/* ---------- Support band ---------- */
+.band{
+  background:var(--green); color:#fff; border-radius:26px;
+  padding:56px 48px; text-align:center;
+  background-image:radial-gradient(600px 300px at 50% -30%, rgba(255,255,255,.14), transparent 70%);
+}
+.band h2{
+  font-family:var(--serif); font-weight:500; font-size:clamp(24px,3.4vw,32px);
+  line-height:1.3; max-width:24ch; margin:0 auto; letter-spacing:-.01em;
+}
+.band p{ margin-top:14px; color:#eafbe9; font-size:16.5px; max-width:48ch; margin-left:auto; margin-right:auto; }
+.band .btn{
+  display:inline-block; margin-top:26px;
+  background:#fff; color:var(--green-deep) !important;
+  padding:12px 26px; border-radius:999px; font-weight:600; font-size:15px;
+  transition:transform .15s;
+}
+.band .btn:hover{ transform:translateY(-1px); }
+
+/* ---------- Footer ---------- */
+footer{ padding:56px 0 40px; }
+.foot{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+.foot .brand{ font-size:20px; }
+.foot .links{ display:flex; gap:26px; font-size:14px; color:var(--ink-soft); }
+.foot .links a:hover{ color:var(--green-deep); }
+.foot-note{ margin-top:26px; padding-top:22px; border-top:1px solid var(--hairline);
+  font-size:13px; color:var(--ink-faint); }
+
+/* ---------- Interactive How-it-works ---------- */
+.hiw{
+  display:grid; grid-template-columns:1fr 340px; gap:72px; align-items:center;
+  max-width:1040px; margin:0 auto;
+}
+.hiw-steps{ display:flex; flex-direction:column; gap:14px; }
+.hiw-step{
+  position:relative; text-align:left; cursor:pointer;
+  background:transparent; border:1px solid transparent; border-radius:18px;
+  padding:22px 26px; font-family:inherit;
+  transition:background .3s var(--ease, ease), border-color .3s, box-shadow .3s, transform .3s;
+}
+.hiw-step .hiw-bar{
+  position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:3px;
+  background:var(--leaf-line); transition:background .3s;
+}
+.hiw-top{ display:flex; align-items:center; gap:14px; }
+.hiw-num{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:30px; color:var(--ink-faint); transition:color .3s; }
+.hiw-title{ font-family:var(--serif); font-weight:600; font-size:25px; color:var(--ink); transition:color .3s; }
+.hiw-arrow{ margin-left:auto; font-size:22px; color:var(--green); opacity:0; transform:translateX(-6px); transition:opacity .3s, transform .3s; }
+.hiw-desc{ display:block; margin-top:10px; color:var(--ink-soft); font-size:15.5px; max-width:44ch; }
+.hiw-step.active{
+  background:var(--card); border-color:var(--leaf-line);
+  box-shadow:0 10px 30px rgba(37,41,31,.07);
+}
+.hiw-step.active .hiw-bar{ background:var(--green); }
+.hiw-step.active .hiw-num{ color:var(--green); }
+.hiw-step.active .hiw-title{ color:var(--green-deep); }
+.hiw-step.active .hiw-arrow{ opacity:1; transform:translateX(0); }
+.hiw-step:not(.active):hover{ background:rgba(242,252,226,.5); }
+
+/* Phone */
+.hiw-phone-wrap{ display:flex; justify-content:center; }
+.phone{
+  position:relative; width:300px; height:620px;
+  background:#111; border-radius:46px; padding:11px;
+  box-shadow:0 30px 60px rgba(37,41,31,.22), inset 0 0 0 2px #2a2a2a;
+}
+.phone-island{
+  position:absolute; top:22px; left:50%; transform:translateX(-50%);
+  width:96px; height:26px; background:#000; border-radius:99px; z-index:5;
+}
+.screen{
+  position:absolute; inset:11px; border-radius:36px; overflow:hidden;
+  background:#fff; display:flex; flex-direction:column;
+  opacity:0; transform:scale(1.02); pointer-events:none;
+  transition:opacity .45s ease, transform .45s ease;
+}
+.screen.show{ opacity:1; transform:scale(1); pointer-events:auto; }
+
+/* Scan screen */
+.scan-view{ flex:1; background:#14170f; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:40px 24px 20px; }
+.scan-status{ color:#9fe6b0; font-size:13px; font-weight:600; letter-spacing:.06em; margin-top:14px; }
+.scan-frame{ position:relative; width:190px; height:150px; display:flex; align-items:center; justify-content:center; }
+.scan-frame .c{ position:absolute; width:26px; height:26px; border:3px solid #6fbf86; }
+.scan-frame .tl{ top:0; left:0; border-right:0; border-bottom:0; border-radius:6px 0 0 0; }
+.scan-frame .tr{ top:0; right:0; border-left:0; border-bottom:0; border-radius:0 6px 0 0; }
+.scan-frame .bl{ bottom:0; left:0; border-right:0; border-top:0; border-radius:0 0 0 6px; }
+.scan-frame .br{ bottom:0; right:0; border-left:0; border-top:0; border-radius:0 0 6px 0; }
+.barcode{ display:flex; align-items:flex-end; gap:3px; height:64px; }
+.barcode i{ width:4px; height:100%; background:#e9e9e9; border-radius:1px; }
+.barcode i:nth-child(2n){ height:78%; } .barcode i:nth-child(3n){ height:90%; width:6px; } .barcode i:nth-child(5n){ height:65%; }
+.scan-line{ position:absolute; left:8px; right:8px; height:2px; background:linear-gradient(90deg,transparent,#6fbf86,transparent); box-shadow:0 0 10px #6fbf86; animation:scanmove 2.2s ease-in-out infinite; }
+@keyframes scanmove{ 0%,100%{ top:14px; } 50%{ top:132px; } }
+.scan-hint{ color:#c7ccbf; font-size:13.5px; }
+
+/* App chrome */
+.app-top{ display:flex; align-items:center; justify-content:space-between; padding:48px 16px 11px; border-bottom:1px solid var(--hairline); }
+.app-nav{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.app-logo{ display:flex; align-items:center; gap:7px; font-family:var(--serif); font-weight:600; font-size:17px; color:var(--green-deep); }
+.app-logo b{ width:22px; height:22px; background:var(--leaf); border:1px solid var(--leaf-line); border-radius:50%; display:grid; place-items:center; font-size:12px; }
+.app-cart{ position:relative; font-size:17px; }
+.app-cart em{ position:absolute; top:-6px; right:-8px; background:var(--green); color:#fff; font-style:normal; font-size:10px; font-weight:700; min-width:15px; height:15px; border-radius:99px; display:grid; place-items:center; padding:0 3px; }
+.app-body{ flex:1; overflow:hidden; padding:12px 16px; }
+.crumb{ font-size:13px; color:var(--ink); font-weight:600; }
+.prod{ display:flex; gap:12px; }
+.prod-img{ width:56px; height:64px; background:var(--leaf); border:1px solid var(--leaf-line); border-radius:8px; display:grid; place-items:center; font-size:26px; flex-shrink:0; }
+.prod-img.sm{ width:42px; height:42px; border-radius:8px; font-size:20px; }
+.prod-name{ font-weight:700; font-size:16px; line-height:1.2; }
+.prod-name.sm{ font-size:14px; margin-bottom:5px; }
+.prod-brand{ font-size:12px; color:var(--ink-soft); margin:2px 0 7px; line-height:1.3; }
+.badge{ display:inline-block; font-size:12px; font-weight:700; padding:4px 11px; border-radius:99px; }
+.badge.ok{ background:var(--amber-soft); color:var(--amber); }
+.badge.great{ background:#e4f5e9; color:#2f8a4a; }
+.badge.watch{ background:#fde8e4; color:#c0392b; }
+.serving{ font-size:12px; color:var(--ink-soft); margin:12px 0 14px; }
+.why-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.why-head b{ font-size:16px; } .why-head span{ font-size:11px; color:var(--ink-faint); }
+.rows{ border:1px solid var(--hairline); border-radius:12px; overflow:hidden; }
+.row{ display:flex; align-items:center; gap:10px; padding:9px 11px; border-bottom:1px solid var(--hairline); }
+.row:last-child{ border-bottom:0; }
+.ri{ font-size:16px; width:20px; text-align:center; }
+.rt{ display:flex; flex-direction:column; flex:1; } .rt b{ font-size:13px; } .rt em{ font-style:normal; font-size:11px; color:var(--ink-soft); }
+.rv{ font-size:12.5px; color:var(--ink-soft); font-weight:600; }
+.d{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.d.red{ background:#e5533d; } .d.amber{ background:#e0a52e; } .d.green{ background:#3fae5e; }
+
+/* Swap screen */
+.swap-title{ font-family:var(--serif); font-weight:600; font-size:19px; color:var(--green-deep); margin-bottom:14px; }
+.swap-from,.swap-to{ display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--hairline); border-radius:12px; }
+.swap-to{ border-color:#bfe6c9; background:#f3fbf5; }
+.swap-arrow{ text-align:center; font-size:12px; font-weight:600; color:var(--green-soft); margin:8px 0; }
+.swap-wins{ display:flex; flex-direction:column; gap:7px; margin:16px 0; }
+.win{ background:var(--leaf); border:1px solid var(--leaf-line); color:var(--green-deep); font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:9px; }
+.add-btn{ width:100%; background:var(--green); color:#fff; border:0; border-radius:12px; padding:13px; font-family:inherit; font-weight:600; font-size:14.5px; cursor:pointer; }
+
+/* Tab bar */
+.tabbar{ display:flex; border-top:1px solid var(--hairline); padding:9px 6px 12px; background:#fff; }
+.tabbar span{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--ink-faint); }
+.tabbar span svg{ width:21px; height:21px; }
+.tabbar span em{ font-style:normal; font-size:10px; }
+.tabbar span.on{ color:var(--green); }
+
+/* ---------- Beta signup modal ---------- */
+.beta-overlay{ position:fixed; inset:0; background:rgba(20,23,15,.55); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
+.beta-overlay.open{ display:flex; }
+.beta-modal{ background:var(--card); border-radius:22px; max-width:440px; width:100%; padding:34px 32px 28px; box-shadow:0 30px 70px rgba(0,0,0,.3); position:relative; animation:betaIn .22s ease; max-height:90vh; overflow-y:auto; }
+@keyframes betaIn{ from{ opacity:0; transform:translateY(12px) scale(.98); } to{ opacity:1; transform:none; } }
+.beta-close{ position:absolute; top:14px; right:16px; background:none; border:0; font-size:26px; color:var(--ink-faint); cursor:pointer; line-height:1; }
+.beta-close:hover{ color:var(--ink); }
+.beta-modal h3{ font-family:var(--serif); font-weight:600; font-size:26px; color:var(--green-deep); }
+.beta-modal p.sub{ color:var(--ink-soft); font-size:15px; margin-top:8px; }
+.beta-form{ margin-top:20px; display:flex; flex-direction:column; gap:13px; }
+.beta-field label{ display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+.beta-field input{ width:100%; padding:12px 14px; border:1px solid var(--hairline); border-radius:11px; font-family:inherit; font-size:15px; background:var(--paper); color:var(--ink); }
+.beta-field input:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(56,104,64,.13); }
+.beta-field select{ width:100%; padding:12px 14px; border:1px solid var(--hairline); border-radius:11px; font-family:inherit; font-size:15px; background:var(--paper); color:var(--ink); cursor:pointer; }
+.beta-field select:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(56,104,64,.13); }
+.beta-qlabel{ display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+.seg{ display:flex; gap:8px; flex-wrap:wrap; }
+.seg-opt{ flex:1 1 auto; padding:10px 12px; border:1px solid var(--hairline); border-radius:10px; background:var(--paper); font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink-soft); cursor:pointer; transition:background .15s, border-color .15s, color .15s; }
+.seg-opt:hover{ border-color:var(--green-soft); }
+.seg-opt.active{ background:var(--leaf); border-color:var(--green); color:var(--green-deep); }
+.beta-submit{ margin-top:6px; background:var(--green); color:#fff; border:0; border-radius:999px; padding:14px; font-family:inherit; font-weight:600; font-size:15px; cursor:pointer; transition:transform .15s; }
+.beta-submit:hover{ transform:translateY(-1px); }
+.beta-submit:disabled{ opacity:.6; cursor:default; transform:none; }
+.beta-error{ color:#c0392b; font-size:13.5px; display:none; }
+.beta-note{ font-size:12px; color:var(--ink-faint); text-align:center; margin-top:2px; }
+.beta-success{ display:none; text-align:center; padding:12px 0 6px; }
+.beta-success .tick{ width:58px; height:58px; border-radius:50%; background:var(--leaf); border:1px solid var(--leaf-line); color:var(--green); display:grid; place-items:center; font-size:28px; margin:0 auto 16px; }
+.beta-success h3{ margin-bottom:8px; }
+
+/* ---------- Responsive (must stay LAST in this stylesheet: these overrides
+   lose to any equal-specificity rule written after them) ---------- */
+@media (max-width:860px){
+  .wrap{ padding-left:0; padding-right:0; }
+  .diff-grid{ grid-template-columns:1fr; }
+  .menu a:not(.cta){ display:none; }
+  .brand{ white-space:nowrap; font-size:20px; gap:9px; }
+  .brand .mark{ width:30px; height:30px; flex:none; }
+  .menu .cta{ white-space:nowrap; padding-left:16px; padding-right:16px; font-size:14px; }
+  .band{ padding:44px 24px; }
+  .hiw{ grid-template-columns:1fr; gap:40px; }
+  .hiw-phone-wrap{ order:-1; }
+  .beta-field input, .beta-field select{ font-size:16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:60%;height:60%"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg></span>Basket Health</a>
+    <nav class="menu">
+      <a href="index.html">About Basket Health</a>
+      <a href="index.html#contact">Contact us</a>
+      <a href="#get" class="cta" data-beta="nav">Get beta access</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">How Basket Health works</span>
+    <h1>Scan. Understand. <span class="hl">Swap.</span></h1>
+    <p class="lede">Basket Health is the food companion for diabetes. Point your phone at any packaged food for an instant, diabetes-personalized read — and a better swap. Not a generic 0–100 score.</p>
+    <a href="#get" class="store" data-beta="hero-appstore"><span class="apple"></span> Download on the App Store</a>
+    <div class="livenote"><span class="dot">●</span> Live today — a real app people scan with every day</div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE HOW-IT-WORKS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three taps to a smarter choice</h2>
+      <p>Right at the shelf, in the moment you're deciding.</p>
+    </div>
+
+    <div class="hiw">
+      <!-- Steps -->
+      <div class="hiw-steps">
+        <button class="hiw-step active" data-i="0" type="button">
+          <span class="hiw-bar"></span>
+          <span class="hiw-top"><span class="hiw-num">01.</span><span class="hiw-title">Scan</span><span class="hiw-arrow">→</span></span>
+          <span class="hiw-desc">Point at any barcode or nutrition label, right in the store. No typing, no searching — just aim your camera.</span>
+        </button>
+        <button class="hiw-step" data-i="1" type="button">
+          <span class="hiw-bar"></span>
+          <span class="hiw-top"><span class="hiw-num">02.</span><span class="hiw-title">Understand</span><span class="hiw-arrow">→</span></span>
+          <span class="hiw-desc">A clear, diabetes-specific read of what that food actually does to you — built for diabetes, not a generic score.</span>
+        </button>
+        <button class="hiw-step" data-i="2" type="button">
+          <span class="hiw-bar"></span>
+          <span class="hiw-top"><span class="hiw-num">03.</span><span class="hiw-title">Swap</span><span class="hiw-arrow">→</span></span>
+          <span class="hiw-desc">See a better alternative tailored to your needs, so you can put a smarter choice in the cart on the spot.</span>
+        </button>
+      </div>
+
+      <!-- Phone -->
+      <div class="hiw-phone-wrap">
+        <div class="phone">
+          <span class="phone-island"></span>
+
+          <!-- SCREEN 0 · SCAN -->
+          <div class="screen show" data-screen="0">
+            <div class="scan-view">
+              <div class="scan-status">Scanning…</div>
+              <div class="scan-frame">
+                <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+                <div class="barcode">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="scan-line"></div>
+              </div>
+              <div class="scan-hint">Point at any barcode or label</div>
+            </div>
+            <div class="tabbar">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><em>Home</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6v12M7.5 6v12M11 6v12M14.5 6v12M18 6v12M20.5 6v12"/></svg><em>Scan</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><em>Search</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><em>Profile</em></span>
+            </div>
+          </div>
+
+          <!-- SCREEN 1 · UNDERSTAND (placeholder recreated from Basket Health app) -->
+          <div class="screen" data-screen="1">
+            <div class="app-top"><span class="app-logo"><b>B</b> Basket Health</span></div>
+            <div class="app-body">
+              <div class="app-nav"><span class="crumb">‹ Back</span><span class="app-cart">🛒<em>3</em></span></div>
+              <div class="prod">
+                <div class="prod-img">🍓</div>
+                <div>
+                  <div class="prod-name">Strawberry Yogurt</div>
+                  <div class="prod-brand">Fruit-on-the-bottom, lowfat</div>
+                  <span class="badge watch">Think twice</span>
+                </div>
+              </div>
+              <div class="serving">Serving size: 1 container (150 g)</div>
+              <div class="why-head"><b>Why this score</b><span>Ordered by impact</span></div>
+              <div class="rows">
+                <div class="row"><span class="ri">🍬</span><span class="rt"><b>Added Sugar</b><em>High added sugar</em></span><span class="rv">15g</span><span class="d red"></span></div>
+                <div class="row"><span class="ri">🧊</span><span class="rt"><b>Total Sugar</b><em>High sugar</em></span><span class="rv">19g</span><span class="d red"></span></div>
+                <div class="row"><span class="ri">🌾</span><span class="rt"><b>Fiber</b><em>No fiber</em></span><span class="rv">0g</span><span class="d amber"></span></div>
+                <div class="row"><span class="ri">🥛</span><span class="rt"><b>Protein</b><em>Some protein</em></span><span class="rv">5g</span><span class="d amber"></span></div>
+                <div class="row"><span class="ri">🧈</span><span class="rt"><b>Saturated Fat</b><em>Low saturated fat</em></span><span class="rv">1.5g</span><span class="d green"></span></div>
+                <div class="row"><span class="ri">🧂</span><span class="rt"><b>Sodium</b><em>Low sodium</em></span><span class="rv">65mg</span><span class="d green"></span></div>
+              </div>
+            </div>
+            <div class="tabbar">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><em>Home</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6v12M7.5 6v12M11 6v12M14.5 6v12M18 6v12M20.5 6v12"/></svg><em>Scan</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><em>Search</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><em>Profile</em></span>
+            </div>
+          </div>
+
+          <!-- SCREEN 2 · SWAP -->
+          <div class="screen" data-screen="2">
+            <div class="app-top"><span class="app-logo"><b>B</b> Basket Health</span></div>
+            <div class="app-body">
+              <div class="app-nav"><span class="crumb">‹ Back</span><span class="app-cart">🛒<em>3</em></span></div>
+              <div class="swap-title">A better swap for you</div>
+              <div class="swap-from">
+                <div class="prod-img sm">🍓</div>
+                <div><div class="prod-name sm">Strawberry Yogurt</div><span class="badge watch">Think twice</span></div>
+              </div>
+              <div class="swap-arrow">↓ try instead</div>
+              <div class="swap-to">
+                <div class="prod-img sm">🥣</div>
+                <div><div class="prod-name sm">Plain Greek Yogurt + berries</div><span class="badge great">Great Choice</span></div>
+              </div>
+              <div class="swap-wins">
+                <span class="win">－ 15g less added sugar</span>
+                <span class="win">＋ 3× the protein · 17g</span>
+                <span class="win">＋ Add your own fresh berries</span>
+              </div>
+              <button class="add-btn" type="button">Add to cart</button>
+            </div>
+            <div class="tabbar">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><em>Home</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6v12M7.5 6v12M11 6v12M14.5 6v12M18 6v12M20.5 6v12"/></svg><em>Scan</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><em>Search</em></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><em>Profile</em></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT MAKES IT DIFFERENT ============ -->
+<section class="diff">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0">
+      <h2>Built for diabetes, from the ground up</h2>
+      <p>Most food scanners give everyone the same generic number. Basket Health is different.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-ico">🎯</div>
+        <h4>Personalized to you</h4>
+        <p>A diabetes-specific read tuned to what matters for prediabetes and type 2 — not a generic 0–100 score.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico">🔄</div>
+        <h4>Always a better swap</h4>
+        <p>We don't just flag problems — we show you a healthier alternative you can actually buy.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico">🛒</div>
+        <h4>Right at the shelf</h4>
+        <p>Guidance in the exact moment you're choosing, so smarter choices take zero extra effort.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT BAND ============ -->
+<section class="section" id="get">
+  <div class="wrap">
+    <div class="band">
+      <h2>Ready to shop smarter?</h2>
+      <p>Download Basket Health and scan your first product today. Questions or feedback? We read every message.</p>
+      <a href="#" class="btn" data-beta="band">Download on the App Store</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="index.html" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:60%;height:60%"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg></span>Basket Health</a>
+      <div class="links">
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:lisa@shophelthy.com">Contact</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Basket Health. All rights reserved. · mybaskethealth.com</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var steps   = [].slice.call(document.querySelectorAll('.hiw-step'));
+  var screens = [].slice.call(document.querySelectorAll('.hiw .screen'));
+  if(!steps.length) return;
+  var i = 0, timer = null, DUR = 3600;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(n){
+    i = n;
+    steps.forEach(function(s,k){ s.classList.toggle('active', k===n); });
+    screens.forEach(function(s,k){ s.classList.toggle('show', k===n); });
+  }
+  function next(){ show((i+1) % steps.length); }
+  function start(){ stop(); if(!reduce){ timer = setInterval(next, DUR); } }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+
+  steps.forEach(function(s){
+    s.addEventListener('click', function(){ show(parseInt(s.dataset.i,10)); start(); });
+  });
+
+  // Pause while the tab is hidden; resume on return.
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ stop(); } else { start(); }
+  });
+
+  // Only run the auto-cycle once the section scrolls into view.
+  var section = document.querySelector('.hiw');
+  if('IntersectionObserver' in window && section){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.isIntersecting ? start() : stop(); });
+    }, { threshold: 0.35 });
+    io.observe(section);
+  } else {
+    start();
+  }
+
+  show(0);
+})();
+</script>
+
+<!-- ============ BETA SIGNUP MODAL ============ -->
+<div class="beta-overlay" id="betaOverlay" role="dialog" aria-modal="true" aria-labelledby="betaTitle">
+  <div class="beta-modal">
+    <button class="beta-close" type="button" aria-label="Close" data-beta-close>&times;</button>
+    <div class="beta-form-wrap" id="betaFormWrap">
+      <h3 id="betaTitle">Get early access to Basket Health</h3>
+      <p class="sub">Join the beta and we'll send you an invite. Takes 10 seconds.</p>
+      <form class="beta-form" id="betaForm" novalidate>
+        <div class="beta-field"><label for="bName">Name</label><input id="bName" type="text" autocomplete="name" required></div>
+        <div class="beta-field"><label for="bEmail">Email</label><input id="bEmail" type="email" autocomplete="email" required></div>
+        <div class="beta-field">
+          <label for="bPersona">Which best describes you?</label>
+          <select id="bPersona" required>
+            <option value="" disabled selected>Select one…</option>
+            <option>I have type 2 diabetes</option>
+            <option>I have prediabetes</option>
+            <option>I have another type of diabetes</option>
+            <option>I shop for someone with diabetes/prediabetes</option>
+            <option>Just interested in the app</option>
+          </select>
+        </div>
+        <div class="beta-field">
+          <span class="beta-qlabel">What phone do you use?</span>
+          <div class="seg" id="segPhone">
+            <button type="button" class="seg-opt" data-val="iPhone">iPhone</button>
+            <button type="button" class="seg-opt" data-val="Android">Android</button>
+            <button type="button" class="seg-opt" data-val="Other">Other</button>
+          </div>
+        </div>
+        <div class="beta-field">
+          <span class="beta-qlabel">Are you open to sharing quick feedback?</span>
+          <div class="seg" id="segFeedback">
+            <button type="button" class="seg-opt" data-val="Yes, I'm in">Yes, I'm in</button>
+            <button type="button" class="seg-opt" data-val="Maybe — tell me more first">Maybe, tell me more</button>
+          </div>
+        </div>
+        <div class="beta-error" id="betaError"></div>
+        <button class="beta-submit" type="submit">Request access</button>
+        <div class="beta-note">We'll only use this to contact you about the Basket Health beta.</div>
+      </form>
+    </div>
+    <div class="beta-success" id="betaSuccess">
+      <div class="tick">&#10003;</div>
+      <h3>You're on the list!</h3>
+      <p class="sub">Thanks — we'll be in touch at the email you gave us.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Google Apps Script Web App URL for storing beta signups (leave '' to use the email fallback). */
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwHQKvUkuCby6o1BdzkkTfg0b-G0coWknwRkev6-2R7yvQ_p6Mxq7TNrpxH_Hzoh1_Y/exec';
+
+  var overlay = document.getElementById('betaOverlay');
+  if(!overlay) return;
+  var form     = document.getElementById('betaForm');
+  var formWrap = document.getElementById('betaFormWrap');
+  var success  = document.getElementById('betaSuccess');
+  var errEl    = document.getElementById('betaError');
+  var nameEl=document.getElementById('bName'), emailEl=document.getElementById('bEmail'), personaEl=document.getElementById('bPersona');
+  var source='';
+
+  /* Segmented single-select controls */
+  function segVal(id){ var a=document.querySelector('#'+id+' .seg-opt.active'); return a ? a.getAttribute('data-val') : ''; }
+  [].forEach.call(document.querySelectorAll('.seg'), function(seg){
+    seg.addEventListener('click', function(e){
+      var b=e.target.closest('.seg-opt'); if(!b) return;
+      [].forEach.call(seg.querySelectorAll('.seg-opt'), function(o){ o.classList.remove('active'); });
+      b.classList.add('active');
+    });
+  });
+
+  function open(src){
+    source = src || '';
+    formWrap.style.display=''; success.style.display='none';
+    var btn=form.querySelector('.beta-submit'); btn.disabled=false; btn.textContent='Request access';
+    errEl.style.display='none';
+    overlay.classList.add('open'); document.body.style.overflow='hidden';
+    setTimeout(function(){ nameEl.focus(); }, 60);
+  }
+  function close(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+
+  document.querySelectorAll('[data-beta]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); open(el.getAttribute('data-beta')); });
+  });
+  overlay.querySelectorAll('[data-beta-close]').forEach(function(b){ b.addEventListener('click', close); });
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && overlay.classList.contains('open')) close(); });
+
+  function showErr(m){ errEl.textContent=m; errEl.style.display='block'; }
+  function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errEl.style.display='none';
+    var name=nameEl.value.trim(), email=emailEl.value.trim();
+    var persona=personaEl.value, phoneType=segVal('segPhone'), feedback=segVal('segFeedback');
+    if(!name)             return showErr('Please enter your name.');
+    if(!isEmail(email))   return showErr('Please enter a valid email address.');
+    if(!persona)          return showErr('Please tell us which best describes you.');
+    if(!phoneType)        return showErr('Please select what phone you use.');
+    if(!feedback)         return showErr('Please let us know if you’re open to feedback.');
+
+    var btn=form.querySelector('.beta-submit'); btn.disabled=true; btn.textContent='Submitting…';
+    var payload={ name:name, email:email, persona:persona, phoneType:phoneType, feedback:feedback, source:source, page:location.pathname, ts:new Date().toISOString() };
+
+    if(ENDPOINT){
+      fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) })
+        .then(function(){ formWrap.style.display='none'; success.style.display='block'; })
+        .catch(function(){ btn.disabled=false; btn.textContent='Request access'; showErr('Something went wrong — please try again.'); });
+    } else {
+      /* Interim fallback until the Google Sheet endpoint is connected: open a pre-filled email. */
+      window.location.href='mailto:lisa@shophelthy.com?subject='+encodeURIComponent('Basket Health beta signup')
+        +'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nDescribes: '+persona+'\nPhone: '+phoneType+'\nFeedback: '+feedback+'\nSource: '+source);
+      formWrap.style.display='none'; success.style.display='block';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
